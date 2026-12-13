@@ -6,7 +6,7 @@ Private, no-login app for two users (Matt + wife) to manage household info, cale
 
 The app is built with React + Netlify. The original Streamlit (Python) version is archived in `streamlit-archive/`. The migration plan is in [netlify-migration-plan.md](netlify-migration-plan.md).
 
-**Current status:** M0–M9 done, M10 parked (Instacart API locked), M11 in progress. See memory `project_status.md` for detailed per-stage status.
+**Current status:** M0–M9 done, M10 parked (Instacart API locked), M11 in progress. Post-migration features actively being added. See memory `project_status.md` for detailed per-stage status.
 
 ## Tech stack
 
@@ -15,6 +15,7 @@ The app is built with React + Netlify. The original Streamlit (Python) version i
 - **Calendar:** Google Calendar API via Netlify Function (`web/netlify/functions/calendar.js`)
 - **AI:** Anthropic API (Claude) via Netlify Function (`web/netlify/functions/assistant.js`) — 16-tool agentic loop
 - **Recipe scraping:** Netlify Function (`web/netlify/functions/recipe.js`)
+- **Mealie integration:** Netlify Function (`web/netlify/functions/mealie.js`) — proxies to friend's self-hosted Mealie instance for recipe import
 - **Hosting:** Netlify — `oremland.tidalwavegames.net`, auto-deploy from GitHub repo `mattoremland/household-manager`
 - **Secrets:** local `web/.env` (gitignored) locally; Netlify environment variables in production
 - **Routing:** React Router with 6 routes (Dashboard, Calendar, Lists, Household Info, Grocery & Meals, Notes)
@@ -27,12 +28,15 @@ The app is built with React + Netlify. The original Streamlit (Python) version i
 - `src/lib/supabase.js` — Supabase client init
 - `src/lib/db.js` — All CRUD functions
 - `src/lib/calendar.js` — Client-side fetch wrappers for calendar Netlify Function
+- `src/lib/mealie.js` — Client-side fetch wrappers for Mealie Netlify Function
+- `src/lib/groceryCategories.js` — Grocery item auto-categorization (keyword map + Supabase learned mappings)
 - `src/styles/theme.css` — CSS variables + shared utility classes
 - `src/components/` — Nav, PageHeader, ChatSidebar, ConfirmDialog, Badge, Linkify, etc.
 - `src/pages/` — Route-level page components (Dashboard, Calendar, Lists, HouseholdInfo, GroceryMeals, Notes)
 - `netlify/functions/calendar.js` — Google Calendar API proxy
 - `netlify/functions/recipe.js` — Recipe URL scraper
 - `netlify/functions/assistant.js` — AI assistant (Claude agentic loop)
+- `netlify/functions/mealie.js` — Mealie API proxy (search + recipe detail)
 - `netlify.toml` — Build config + SPA redirect
 
 ## Device target
